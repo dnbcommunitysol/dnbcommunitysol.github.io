@@ -24,7 +24,7 @@
 <article><time datetime="2026-12-14">14 DEC 2026</time><h3>Jupiter application</h3><p>Standard verification review requested. A verified status has not been confirmed.</p></article>
 </div></section>
 <section id="contact"><article><h2>Contact &amp; collaboration</h2><p>Independent producers, DJs and community builders are welcome to share ideas via our official channels. DNB Music Fund remains a future concept, not an operating fund. The project is not affiliated with any artist, label or festival.</p><div class="links"><a class="btn" href="https://x.com/DNBCommunitySol" target="_blank" rel="noopener noreferrer">Contact on X</a><a class="btn" href="https://t.me/DNBCommunityChat" target="_blank" rel="noopener noreferrer">Telegram chat</a></div></article></section>
-</main><footer><p>DRUM AND BASS / $DNB — Project information, not investment advice.</p><div class="footer-links"><a href="https://x.com/DNBCommunitySol">Official X</a><a href="https://t.me/DNBCommunitySol">Telegram channel</a><a href="https://t.me/DNBCommunityChat">Community chat</a><a href="https://github.com/dnbcommunitysol/dnbcommunitysol.github.io">Website source</a><a href="https://dnbcommunitysol.github.io/dnb-logo.png">Official logo</a></div><div class="privacy-settings"><button type="button" id="privacy-open">Analytics &amp; privacy settings</button><p class="privacy-summary">Optional analytics are provided by Google Analytics. You can change your choice at any time. Market prices are loaded separately from Raydium, DexScreener or GeckoTerminal; this request is required to display current market data.</p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></div></footer><aside class="consent-banner" id="analytics-consent" role="region" aria-labelledby="analytics-title" hidden><h2 id="analytics-title">Optional website analytics</h2><p>With your permission, Google Analytics uses cookies to measure visits, approximate location, traffic sources and interactions with the site. We use this information to understand how the community finds us. Advertising personalization is disabled. The site works without analytics.</p><div class="links"><button type="button" id="analytics-reject">Decline analytics</button><button type="button" id="analytics-accept">Allow analytics</button></div><p style="margin:10px 0 0"><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p></aside><script>async function copyMint(){const e=document.getElementById('mint'),s=document.getElementById('status');try{await navigator.clipboard.writeText(e.textContent);s.textContent=' Copied'}catch{const r=document.createRange();r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);s.textContent=' Press Ctrl+C'}} </script><script>(function(){
+</main><footer><p>DRUM AND BASS / $DNB — Project information, not investment advice.</p><div class="footer-links"><a href="https://x.com/DNBCommunitySol">Official X</a><a href="https://t.me/DNBCommunitySol">Telegram channel</a><a href="https://t.me/DNBCommunityChat">Community chat</a><a href="https://github.com/dnbcommunitysol/dnbcommunitysol.github.io">Website source</a><a href="https://dnbcommunitysol.github.io/dnb-logo.png">Official logo</a></div><div class="privacy-settings"><button type="button" id="privacy-open">Analytics &amp; privacy settings</button><p class="privacy-summary">Optional analytics are provided by Google Analytics. You can change your choice at any time. Market prices are loaded separately from Raydium, DexScreener or GeckoTerminal; this request is required to display current market data.</p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></div></footer><aside class="consent-banner" id="analytics-consent" role="region" aria-labelledby="analytics-title" hidden><h2 id="analytics-title">Optional website analytics</h2><p>With your permission, Google Analytics uses cookies to measure visits, approximate location, traffic sources and interactions with the site. We use this information to understand how the community finds us. Advertising personalization is disabled. The site works without analytics.</p><div class="links"><button type="button" id="analytics-reject">Decline analytics</button><button type="button" id="analytics-accept">Allow analytics</button></div><p style="margin:10px 0 0"><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p></aside><script>async function copyMint(){const e=document.getElementById('mint'),s=document.getElementById('status');try{await navigator.clipboard.writeText(e.textContent);s.textContent=' Copied';document.dispatchEvent(new Event('dnb-mint-copied'))}catch{const r=document.createRange();r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);s.textContent=' Press Ctrl+C'}} </script><script>(function(){
 "use strict";
 const id="G-7LZJMRXD54",key="dnb_analytics_consent_v1",disableKey="ga-disable-"+id;
 const panel=document.getElementById("analytics-consent");
@@ -58,6 +58,27 @@ function decline(){
  remember("denied");panel.hidden=true;window[disableKey]=true;
  if(started){removeAnalyticsCookies();location.reload();}
 }
+// DNB action analytics: fixed event names, no wallet or visitor identifiers.
+function trackDnbAction(name){
+ if(choice!=="granted"||!started||window[disableKey]||typeof window.gtag!=="function")return;
+ window.gtag("event",name,{send_to:id});
+}
+function trackDnbLink(event){
+ if((event.type==="click"&&event.button!==0)||(event.type==="auxclick"&&event.button!==1))return;
+ const a=event.target instanceof Element?event.target.closest("a[href]"):null;
+ if(!a)return;
+ let u;try{u=new URL(a.href,location.href);}catch(e){return;}
+ let name=null;
+ if(u.origin===location.origin&&u.pathname.endsWith("/DNB_Whitepaper_v1.0.pdf"))name="dnb_whitepaper_open";
+ else if(u.hostname==="raydium.io")name="dnb_raydium_click";
+ else if(u.hostname==="verified.jup.ag"||u.hostname==="jup.ag")name="dnb_jupiter_click";
+ else if(u.hostname==="t.me"&&["/DNBCommunitySol","/DNBCommunityChat"].includes(u.pathname))name="dnb_telegram_click";
+ else if(u.hostname==="x.com"&&u.pathname==="/DNBCommunitySol")name="dnb_x_click";
+ if(name)trackDnbAction(name);
+}
+document.addEventListener("click",trackDnbLink,true);
+document.addEventListener("auxclick",trackDnbLink,true);
+document.addEventListener("dnb-mint-copied",function(){trackDnbAction("dnb_copy_mint");});
 document.getElementById("analytics-accept").addEventListener("click",accept);
 document.getElementById("analytics-reject").addEventListener("click",decline);
 document.getElementById("privacy-open").addEventListener("click",function(){panel.hidden=false;document.getElementById("analytics-reject").focus();});
