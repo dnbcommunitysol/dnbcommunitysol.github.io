@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dnbcommunitysol.github.io/sitemap.xml
