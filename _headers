@@ -9,11 +9,11 @@
 
 /
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-seYaYNKNOrvvZZQOTK2Gy1EOjMTGGPBZQh3BOiVK+Mw='; script-src-attr 'none'; style-src 'sha256-+Z1M419xKCIO9X1Yh4yoGqi29tgeq33h161xhg/Cvqc='; style-src-attr 'none'; img-src 'self' data:; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-l40l1xXnaj3SnYLuHZrcu9jW3c8nyggM5MzqaYHzvJk='; script-src-attr 'none'; style-src 'sha256-UbKHCIUKecKpLP3Oe5TvxCoOieijiUm2+9fPN7SiKfI='; style-src-attr 'none'; img-src 'self' data:; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /index.html
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-seYaYNKNOrvvZZQOTK2Gy1EOjMTGGPBZQh3BOiVK+Mw='; script-src-attr 'none'; style-src 'sha256-+Z1M419xKCIO9X1Yh4yoGqi29tgeq33h161xhg/Cvqc='; style-src-attr 'none'; img-src 'self' data:; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-l40l1xXnaj3SnYLuHZrcu9jW3c8nyggM5MzqaYHzvJk='; script-src-attr 'none'; style-src 'sha256-UbKHCIUKecKpLP3Oe5TvxCoOieijiUm2+9fPN7SiKfI='; style-src-attr 'none'; img-src 'self' data:; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /creator
   ! Content-Security-Policy
