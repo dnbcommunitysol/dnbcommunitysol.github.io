@@ -9,11 +9,11 @@
 
 /
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-seYaYNKNOrvvZZQOTK2Gy1EOjMTGGPBZQh3BOiVK+Mw=' 'sha256-1Lm8Tit9phL3qsUwVEeFipUAx1Mb83oiB6LKscVrr04=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'sha256-7IaOqLRPmj3dfGimh4QLoOvPTAtpPqmVFhCJxa928r8='; style-src-attr 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-fddTXePZuzEP3jQvgpGjhyfYEvWrncG79F97QrXRBlU=' 'sha256-o3zMSR4MBhe9zqg1XbTXH5+9/59riKfTK6nnUQ0F4Jk=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'sha256-rQYlWZHRuM7fQ0qW+sfmJNgBxFp/22+hknPFYob7zlA='; style-src-attr 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /index.html
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-seYaYNKNOrvvZZQOTK2Gy1EOjMTGGPBZQh3BOiVK+Mw=' 'sha256-1Lm8Tit9phL3qsUwVEeFipUAx1Mb83oiB6LKscVrr04=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'sha256-7IaOqLRPmj3dfGimh4QLoOvPTAtpPqmVFhCJxa928r8='; style-src-attr 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-fddTXePZuzEP3jQvgpGjhyfYEvWrncG79F97QrXRBlU=' 'sha256-o3zMSR4MBhe9zqg1XbTXH5+9/59riKfTK6nnUQ0F4Jk=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'sha256-rQYlWZHRuM7fQ0qW+sfmJNgBxFp/22+hknPFYob7zlA='; style-src-attr 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /creator
   ! Content-Security-Policy
@@ -71,4 +71,5 @@
 /ru/index.html
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'sha256-eoU6eI0tLFhgv7T0v67ebMS5NKBZxnllo8dmIWFE2SI=' 'sha256-1Lm8Tit9phL3qsUwVEeFipUAx1Mb83oiB6LKscVrr04=' 'sha256-2HEQkexpBp1iThp4ofQMQK+fV6LGZinBhEOIPqscgjA=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'sha256-swGZPTj0+eayH5U+2OBLpBrxIny7RGrmm8sMyaMWF9A='; style-src-attr 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://api.dexscreener.com https://api-v3.raydium.io https://api.geckoterminal.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
 
